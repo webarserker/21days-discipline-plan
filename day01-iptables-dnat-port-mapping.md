@@ -2,7 +2,7 @@
 
 > 21 天自律打卡计划 · 第 1 天。今天啃下的是四层 NAT：用一台双网卡网关，把内网服务映射到公网端口。
 
-![Day 1 封面](./images/day01/cover.png)
+![Day 1 封面](https://webarserker.github.io/images/iptables-dnat/cover.png)
 
 > 免责声明：本文记录的是本地虚拟机环境下的网络实验，仅用于技术学习。请勿对任何未授权的系统、网络进行配置变更或渗透测试，遵守《中华人民共和国网络安全法》。
 
@@ -78,11 +78,11 @@ systemctl restart network
 route -n
 ```
 
-![后端 B 网卡配置（ip a）](./images/day01/b_ip_a.png)
+![后端 B 网卡配置（ip a）](https://webarserker.github.io/images/iptables-dnat/b_ip_a.png)
 
 图 1：后端 B `ip a`，ens33 地址为 192.168.64.139/24
 
-![后端 B 默认路由（route -n）](./images/day01/b_route.png)
+![后端 B 默认路由（route -n）](https://webarserker.github.io/images/iptables-dnat/b_route.png)
 
 图 2：后端 B `route -n`，默认网关指向 192.168.64.10（网关 A）
 
@@ -123,11 +123,11 @@ sysctl -p
 
 校验：`cat /proc/sys/net/ipv4/ip_forward` 输出 `1` 即成功。
 
-![网关 A 双网卡配置（ip a）](./images/day01/a_ip_a.png)
+![网关 A 双网卡配置（ip a）](https://webarserker.github.io/images/iptables-dnat/a_ip_a.png)
 
 图 3：网关 A `ip a`，ens33 为 192.168.40.10/24（对外），ens36 为 192.168.64.10/24（内网网关）
 
-![网关 A 路由表（route -n）](./images/day01/a_route.png)
+![网关 A 路由表（route -n）](https://webarserker.github.io/images/iptables-dnat/a_route.png)
 
 图 4：网关 A `route -n`，默认路由走 ens33（192.168.40.2），内网 64.0/24 走 ens36
 
@@ -154,7 +154,7 @@ iptables -t nat -A POSTROUTING -s 192.168.64.0/24 -j MASQUERADE
 iptables -t nat -L -n --line-numbers
 ```
 
-![网关 A NAT 规则（iptables -t nat -L）](./images/day01/a_iptables.png)
+![网关 A NAT 规则（iptables -t nat -L）](https://webarserker.github.io/images/iptables-dnat/a_iptables.png)
 
 图 5：PREROUTING 链 DNAT 把 192.168.40.10:80 转发到 192.168.64.139:8080；POSTROUTING 链 MASQUERADE 对内网 64.0/24 做源地址伪装
 
@@ -164,7 +164,7 @@ iptables -t nat -L -n --line-numbers
 
 客户端浏览器访问 `http://192.168.40.10/woniusales/`，页面正常加载出蜗牛进销存登录页，实验成功。
 
-![客户端访问成功页面](./images/day01/success_page.png)
+![客户端访问成功页面](https://webarserker.github.io/images/iptables-dnat/success_page.png)
 
 图 6：客户端通过 192.168.40.10 访问，成功打开蜗牛进销存登录页面
 
